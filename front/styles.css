@@ -42,6 +42,10 @@ body{
 #body{
     height: 80%;
     margin-bottom: 10px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 5px;
     
 }
 
