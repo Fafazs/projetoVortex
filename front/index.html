@@ -1,16 +1,37 @@
 <!DOCTYPE html>
 <html lang="pt-br">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="stylesheet" href="styles.css">
     <title>Projeto Vortex</title>
 </head>
+
 <body>
-    <div id="login">
-        <div id="logic"><label type="checkbox"></label><label type="checkbox"></label></div>
-    </div>
+    <form id="login">
+        <fieldset id="logic">
+            <h2>Selecione o tipo de acesso</h2>
+            <div id="options">
+                <div>
+                    <label for="op1">Login</label>
+                    <input type="radio" name="login" id="op1" value="login">
+                </div>
+
+                <div>
+                    <label for="op2">Cadastro</label>
+                    <input type="radio" name="login" id="op2" value="cadastro">
+                </div>
+            </div>
+            <fieldset id="body">
+
+            </fieldset>
+            <button>Enviar</button>
+        </fieldset>
+    </form>
     <div id="perfil"></div>
     <div id=""></div>
+    <script src="script.js"></script>
 </body>
+
 </html>
