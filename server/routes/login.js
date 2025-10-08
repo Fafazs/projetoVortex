@@ -1,7 +1,12 @@
 import express from 'express';
+import jwt from "jsonwebtoken";
 import User from '../models/User.js';
+import dotenv from "dotenv";
+
+dotenv.config();
 
 const router = express.Router();
+const SECRET = process.env.JWT_SECRET
 
 router.post("/", async (req, res) => {
   try {
@@ -10,8 +15,15 @@ router.post("/", async (req, res) => {
 
     const user = await User.login(email, password);
 
+    const token = jwt.sign(
+      { id: user.id, email: user.email },
+      SECRET,
+      { expiresIn: "2h" }
+    );
+
     res.json({
-      message: "✅ Login successful!",
+      message: "✅ Login Bem-sucedido",
+      token,
       user,
     });
   } catch (error) {

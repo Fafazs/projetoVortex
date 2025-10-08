@@ -18,6 +18,9 @@ app.get('/', (req, res) => {
 import login from './routes/login.js';
 import cadastro from './routes/register.js';
 import getUsers from './routes/users.js';
+import profile from './routes/profile.js';
+
+app.use('/profile', profile);
 app.use('/login', login);
 app.use('/register', cadastro);
 app.use('/users', getUsers);
