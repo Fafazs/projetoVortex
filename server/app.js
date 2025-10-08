@@ -1,6 +1,10 @@
 const express = require('express');
+const cors = require('cors');
 const app = express();
 const port = 3000;
+
+
+app.use(cors());
 app.use(express.json());
 
 app.get('/', (req, res) => {
@@ -9,10 +13,10 @@ app.get('/', (req, res) => {
 
 //router
 const loginRouter = require('./routes/login.js');
-const cadastroRouter = require('./routes/cadastro.js');
+const cadastroRouter = require('./routes/register.js');
 app.use('/login', loginRouter);
-app.use('/cadastro', cadastroRouter);
+app.use('/register', cadastroRouter);
 
 app.listen(port, () =>{
-    console.log(`Servidor rodando em https://localhost:${port}`);
+    console.log(`Servidor rodando em http://localhost:${port}`);
 })

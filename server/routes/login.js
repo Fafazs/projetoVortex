@@ -1,15 +1,15 @@
 const express = require('express');
 const router = express.Router();
 
-router.get('/login', (req, res) => {
-    const { usuario, senha } = req.query;
-    console.log('🔐 Tentativa de login (GET):', { usuario, senha });
+router.post('/', (req, res) => {
+    const body = req.body;
+    const name = body.name;
+    const password = body.password;
+    console.log('🔐 Tentativa de login (GET):', { name, password });
     
     res.json({
-        success: true,
         message: 'Rota de login (GET) funcionando!',
-        usuario: usuario,
-        method: 'GET'
+
     });
 });
 
