@@ -1,9 +1,12 @@
-const express = require('express');
-const cors = require('cors');
+import express from 'express';
+import cors from 'cors';
+import dotenv from "dotenv";
+
+dotenv.config();
 const app = express();
-const port = 3000;
+const port = process.env.PORT;
 
-
+process.env.NODE_TLS_REJECT_UNAUTHORIZED = "0";
 app.use(cors());
 app.use(express.json());
 
@@ -12,10 +15,12 @@ app.get('/', (req, res) => {
 });
 
 //router
-const loginRouter = require('./routes/login.js');
-const cadastroRouter = require('./routes/register.js');
-app.use('/login', loginRouter);
-app.use('/register', cadastroRouter);
+import login from './routes/login.js';
+import cadastro from './routes/register.js';
+import getUsers from './routes/users.js';
+app.use('/login', login);
+app.use('/register', cadastro);
+app.use('/users', getUsers);
 
 app.listen(port, () =>{
     console.log(`Servidor rodando em http://localhost:${port}`);

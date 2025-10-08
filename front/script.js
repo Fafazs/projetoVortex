@@ -113,6 +113,7 @@ radios.forEach(radio => {
                         name: inputName.value,
                         email: inputEmail.value,
                         password: inputPassword.value,
+                        inviteCode: inputCode.value
                     };
 
                     try {
