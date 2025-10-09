@@ -27,7 +27,7 @@ export default class User {
   }
 
   // ✅ Register a new user
-    static async register({ name, email, password, inviteUsed = null }) {
+  static async register({ name, email, password, inviteUsed = null }) {
     if (!name || !email || !password) throw new Error("Name, email and password are required.");
 
     // normalize email & inviteUsed
@@ -99,40 +99,47 @@ export default class User {
 
   // 🧾 Register that someone used this user's invite code
   static async #registerInviteUse(inviteUsed, newUserId) {
-    // Find the owner of the invite code (case-insensitive)
-    const command = new ScanCommand({
+  // Encontrar o dono do código de convite (case-insensitive)
+  const command = new ScanCommand({
+    TableName: TABLE,
+    FilterExpression: "#c = :code",
+    ExpressionAttributeNames: { "#c": "userInviteCode" },
+    ExpressionAttributeValues: { ":code": inviteUsed },
+  });
+
+  const data = await docClient.send(command);
+  if (!data.Items || data.Items.length === 0) return null;
+
+  const owner = data.Items[0];
+
+  // Buscar os dados do novo usuário que usou o código
+  const newUser = await this.findById(newUserId);
+  if (!newUser) return null;
+
+  // Garantir que usedBy seja uma lista
+  if (!Array.isArray(owner.usedBy)) owner.usedBy = [];
+
+  // Atualizar usedBy no DynamoDB com id e name do usuário
+  await docClient.send(
+    new UpdateCommand({
       TableName: TABLE,
-      FilterExpression: "#c = :code",
-      ExpressionAttributeNames: { "#c": "userInviteCode" },
-      ExpressionAttributeValues: { ":code": inviteUsed },
-    });
+      Key: { id: owner.id },
+      UpdateExpression:
+        "SET usedBy = list_append(if_not_exists(usedBy, :empty_list), :newUser)",
+      ExpressionAttributeValues: {
+        ":newUser": [{ id: newUserId, name: newUser.name }],
+        ":empty_list": [],
+      },
+    })
+  );
 
-    const data = await docClient.send(command);
-    if (!data.Items || data.Items.length === 0) return null;
+  // Atualizar objeto local para refletir a mudança
+  owner.usedBy.push({ id: newUserId, name: newUser.name });
 
-    const owner = data.Items[0];
+  return owner;
+}
 
-    // Ensure usedBy is a List
-    if (!Array.isArray(owner.usedBy)) owner.usedBy = [];
-
-    // Update usedBy
-    await docClient.send(
-      new UpdateCommand({
-        TableName: TABLE,
-        Key: { id: owner.id },
-        UpdateExpression: "SET usedBy = list_append(if_not_exists(usedBy, :empty_list), :newUser)",
-        ExpressionAttributeValues: {
-          ":newUser": [newUserId],
-          ":empty_list": [],
-        },
-      })
-    );
-
-    // Return updated owner for reference
-    owner.usedBy.push(newUserId);
-    return owner;
-  }
-
+// 🔍 Find by ID
   static async findById(id) {
     const command = new ScanCommand({
       TableName: TABLE,

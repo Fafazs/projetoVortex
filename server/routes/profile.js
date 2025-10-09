@@ -10,7 +10,9 @@ router.get("/", verifyToken, async (req, res) => {
     if (!user) return res.status(404).json({ message: "User not found" });
 
     delete user.password;
-    res.json({ message: "✅ Profile loaded", user });
+    const usedByCount = Array.isArray(user.usedBy) ? user.usedBy.length : 0;
+
+    res.json({ message: "✅ Profile loaded", user, usedByCount });
   } catch (error) {
     res.status(500).json({ message: error.message });
   }

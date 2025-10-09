@@ -1,11 +1,192 @@
-body{
+body {
     margin: 0;
     padding: 0;
     width: 100vw;
     height: 100vh;
 }
 
-#login{
+/* Responsive design for smaller screens */
+@media (max-width: 600px) {
+    #logic {
+        width: 35%;
+        height: 70%;
+    }
+
+    #logic button {
+        height: 7%;
+        font-size: 1rem;
+    }
+
+    #body {
+        height: 50%;
+        gap: 5px;
+    }
+
+    #options {
+        flex-direction: column;
+        gap: 10px;
+    }
+
+    #options div {
+        width: 100%;
+        align-items: center;
+    }
+
+    #options div input {
+        margin-top: 5px;
+        width: 80%;
+        height: 15px;
+    }
+
+    .profile div {
+        width: 70%;
+        height: 70%;
+    }
+
+    .profile div div {
+        height: 90%;
+        width: 80%;
+        overflow: auto;
+        overflow-x: hidden;
+    }
+    .profile div button{
+        width: 50%;
+        height: 10%;
+        font-size: 1rem;
+    }
+    .profile div div ul li{
+     margin-bottom: 10px;
+    };
+}
+
+/*responsivo for tablets*/
+
+@media (min-height: 1000px) {
+   #logic {
+        width: 60%;
+        height: 70%;
+        font-size: 1.2rem;
+    }
+
+    #logic button {
+        height: 7%;
+        width: 60%;
+        font-size: 1.2rem;
+        
+    }
+    #body {
+        height: 50%;
+        width: 80%;
+        gap: 20px;
+        font-size:  1.5rem;
+    }
+    
+    #options {
+        flex-direction: column;
+        gap: 30px;
+    }
+
+    #options div {
+        width: 100%;
+        align-items: center;
+    }
+
+    #options div input {
+        margin-top: 15px;
+        width: 80%;
+        height: 25px;
+    }
+
+    .profile div {
+        width: 70%;
+        height: 70%;
+        font-size: 1.5rem;
+    }
+
+    .profile div div {
+        height: 90%;
+        width: 80%;
+        overflow: auto;
+        overflow-x: hidden;
+    }
+    .profile div button{
+        width: 40%;
+        height: 10%;
+        font-size: 1.2rem;
+    }
+    .profile div div ul li{
+        font-size: 1.5rem;
+     margin-bottom: 25px;
+    };
+}
+
+/* ajustes para telas grandes, por exemplo aumentar largura de containers */
+@media (max-height: 1440px) {
+#logic {
+        width: 80%;
+        height: 70%;
+        font-size: 1.2rem;
+    }
+
+    #logic button {
+        height: 10%;
+        width: 40%;
+        font-size: 1.5rem;
+        
+    }
+    #body {
+        height: 80%;
+        width: 80%;
+        gap: 15px;
+        font-size:  1.5rem;
+        overflow: auto;
+    overflow-x: hidden;
+    }
+    
+    #options {
+        flex-direction: column;
+        gap: 30px;
+    }
+
+    #options div {
+        width: 100%;
+        align-items: center;
+    }
+
+    #options div input {
+        margin-top: 15px;
+        width: 80%;
+        height: 25px;
+    }
+
+    .profile div {
+        width: 80%;
+        height: 70%;
+        font-size: 1.5rem;
+    }
+
+    .profile div div {
+        height: 100%;
+        width: 80%;
+        overflow: auto;
+        overflow-x: hidden;
+    }
+    .profile div button{
+        width: 40%;
+        height: 10%;
+        font-size: 1.2rem;
+    }
+    .profile div p{
+        margin: 10px;
+    }
+    .profile div div ul li{
+        font-size: 1.5rem;
+     margin-bottom: 25px;
+    };
+}
+
+/* Styles for position and pattern */
+#login {
     width: 100%;
     height: 100%;
     background-color: #121212;
@@ -15,41 +196,81 @@ body{
     align-items: center;
 }
 
-#logic{
+#logic {
     display: flex;
     flex-direction: column;
     text-align: center;
-    width: 40%;
-    height: 80%;
+    align-items: center;
+    justify-content: center;
     border: none;
     background-color: aliceblue;
+    border-radius: 10px;
 }
 
-#options{
+#logic button {
+    border-radius: 10px;
+    transition: 0.6s;
+}
+
+#logic button:hover {
+    background-color: lightgray;
+    cursor: pointer;
+}
+
+#options {
     display: flex;
     flex-direction: row;
     justify-content: center;
     align-items: center;
-    gap: 20px;
     margin-bottom: 10px;
 }
-#options div{
+
+#options div {
     display: flex;
     flex-direction: column;
     justify-content: center;
-    gap: 5px;
+
 }
-#body{
-    height: 80%;
+
+#options div p {
+    margin: 0;
+    padding: 0;
+    font-size: 0.8rem;
+}
+
+#options div input {
+    border-radius: 10px;
+    border: none;
+    text-align: center;
+    font-size: 0.8rem;
+    overflow: auto;
+    overflow-x: hidden;
+}
+#options div input:focus {
+    outline:auto;
+}
+
+#body {
     margin-bottom: 10px;
     display: flex;
     flex-direction: column;
     align-items: center;
-    gap: 5px;
-    
 }
 
-.profile{
+#body input {
+    border-radius: 10px;
+    border: none;
+    height: 30px;
+    text-align: center;
+    font-size: 1rem;
+}
+
+#body input:focus {
+    outline: none;
+    box-shadow: 0 0 5px lightblue;
+}
+
+.profile {
     width: 100%;
     height: 100%;
     background-color: #121212;
@@ -59,13 +280,24 @@ body{
     align-items: center;
 }
 
-.profile div{
+.profile div {
     display: flex;
     flex-direction: column;
     align-items: center;
-    width: 40%;
-    height: 80%;
     border: none;
     background-color: aliceblue;
     padding: 10px;
+    border-radius: 10px;
+}
+
+.profile div div{
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin-bottom: 10px;
+}
+
+.profile div button {
+    border-radius: 10px;
+    transition: 0.6s;
 }

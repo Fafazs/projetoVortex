@@ -15,6 +15,7 @@ radios.forEach(radio => {
                 form.method = "POST";
 
                 //creating elements
+                const token = localStorage.getItem("token");
                 const h2 = document.createElement('h2');
                 h2.textContent = "Login";
 
@@ -40,13 +41,23 @@ radios.forEach(radio => {
                 //appending elements
                 formBody.append(h2, inputEmail, inputPassword, errorDiv);
 
+                // //preparing data
+                const formInputs = [inputEmail, inputPassword];
+
+                //disabling inputs function
+
+                if (token) {
+
+                    formInputs.forEach(input => input.disabled = true);
+
+                }
+
                 //form submission
                 form.addEventListener('submit', async (e) => {
                     e.preventDefault();
                     errorDiv.textContent = "";
 
                     //treating form data
-
                     const email = inputEmail.value.trim();
                     const password = inputPassword.value.trim();
 
@@ -72,9 +83,11 @@ radios.forEach(radio => {
 
                         //handling response
                         const data = await res.json();
+                        const token = data.token;
 
-                        if (res.ok && data.token) {
-                            localStorage.setItem("token", data.token);
+                        if (res.ok && token) {
+                            localStorage.setItem("token", token);
+                            formInputs.forEach(input => input.disabled = true);
                             alert(data.message || "Login realizado com sucesso!");
                             renderProfile();
                         } else {
@@ -93,6 +106,7 @@ radios.forEach(radio => {
                 form.method = "POST";
 
                 //creating elements
+                const token = localStorage.getItem("token");
                 const h2 = document.createElement('h2');
                 h2.textContent = "Cadastro";
 
@@ -136,6 +150,17 @@ radios.forEach(radio => {
                 errorDiv.style.color = "red";
                 errorDiv.style.marginTop = "10px";
 
+                //preparing data
+                const formInputs = [inputName, inputEmail, inputPassword, inputConfirmPass, inputCode];
+
+                //disabling inputs function
+
+                if (token) {
+
+                    formInputs.forEach(input => input.disabled = true);
+
+                }
+
                 //appending elements
                 formBody.append(
                     h2,
@@ -177,6 +202,8 @@ radios.forEach(radio => {
                     }
 
                     //preparing data and sending request
+
+
                     const formData = {
                         name: name,
                         email: email,
@@ -240,38 +267,61 @@ async function renderProfile() {
         if (res.ok) {
             profile.classList.add("profile");
 
+            // 1️⃣ Níveis por quantidade de usuários registrados
+            const totalRegistered = data.user.usedBy ? data.user.usedBy.length : 0;
+            let userLevel = "";
+            switch (totalRegistered) {
+                case 0: userLevel = "Novato"; break;
+                case 1: userLevel = "Iniciante"; break;
+                case 2: userLevel = "Aprendiz"; break;
+                case 3: userLevel = "Intermediário"; break;
+                case 4: userLevel = "Adept"; break;
+                case 5: userLevel = "Avançado"; break;
+                case 6: userLevel = "Expert"; break;
+                case 7: userLevel = "Veterano"; break;
+                case 8: userLevel = "Mestre"; break;
+                case 9: userLevel = "Recrutador"; break;
+                case 10: userLevel = "Recrutador Máximo"; break;
+                default: userLevel = "Lenda"; // Para >10
+            }
+
+            // 2️⃣ Criando lista de usuários que usaram seu código
             let usedByHTML = "";
             if (data.user.usedBy && data.user.usedBy.length > 0) {
                 usedByHTML = `
-          <ul>
-            ${data.user.usedBy.map((u, i) => `<li>👤 ${u}</li>`).join("")}
-          </ul>
-        `;
+                    <ul>
+                        ${data.user.usedBy.map(u => `<li>👤 ${u.name} (ID: ${u.id})</li>`).join("")}
+                    </ul>
+                `;
             } else {
                 usedByHTML = `<p>Nenhum usuário utilizou seu código ainda.</p>`;
             }
 
+            // 3️⃣ Montando o HTML da profile
             profile.innerHTML = `
-        <div>
-          <h2>Bem-vindo, ${data.user.name}</h2>
-          <p>Email: ${data.user.email}</p>
-          <p>Seu código de convite: <strong>${data.user.userInviteCode}</strong></p>
+                <div>
+                    <h2>Bem-vindo, ${data.user.name}</h2>
+                    <p>Email: ${data.user.email}</p>
+                    <p>Seu código de convite: <strong>${data.user.userInviteCode}</strong></p>
+                    <p>Nível atual: <strong>${userLevel}</strong> (${totalRegistered} ${totalRegistered === 1 ? "pessoa" : "pessoas"} registradas)</p>
 
-          <div>
-            <h3>Usuários que usaram seu código:</h3>
-            ${usedByHTML}
-          </div>
+                    <div>
+                        <h3>Usuários que usaram seu código:</h3>
+                        ${usedByHTML}
+                    </div>
 
-          <button id="logoutBtn">Sair</button>
-        </div>
-      `;
+                    <button id="logoutBtn">Sair</button>
+                </div>
+            `;
 
+            // 4️⃣ Logout
             document.getElementById("logoutBtn").addEventListener("click", () => {
                 localStorage.removeItem("token");
                 profile.classList.remove("profile");
                 profile.innerHTML = "";
                 alert("Você saiu da conta.");
             });
+
         } else {
             alert(data.message || "Erro ao carregar perfil.");
             localStorage.removeItem("token");
@@ -283,7 +333,9 @@ async function renderProfile() {
     }
 }
 
-
 radios[0].checked = true;
 radios[0].dispatchEvent(new Event('change'));
+window.addEventListener("load", () => {
+    localStorage.removeItem("token");
+});
 
